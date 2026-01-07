@@ -25,8 +25,10 @@ mkdir /mnt/boot
 mount /dev/$name_efi /mnt/boot
 swapon /dev/$name_swap
 
-
-pacman -S archlinux-keyring
+sudo pacman -S reflector
+sudo cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak
+sudo reflector --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+sudo pacman -Syy
 pacstrap -i /mnt base base-devel linux linux-headers linux-firmware amd-ucode sudo git nano vim htop cmake make bluez bluez-utils networkmanager cargo gcc mpv hyprland kitty waybar wofi
 
 genfstab -U /mnt >> /mnt/etc/fstab
