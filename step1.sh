@@ -31,11 +31,19 @@ sudo reflector --latest 20 --protocol https --sort rate --save /etc/pacman.d/mir
 sudo pacman -Syy
 pacstrap -i /mnt base base-devel linux linux-headers linux-firmware amd-ucode sudo git nano vim htop cmake make bluez bluez-utils networkmanager cargo gcc mpv hyprland kitty waybar wofi
 
+echo "Press enter"
+read 
+
+
 genfstab -U /mnt >> /mnt/etc/fstab
 
 arch-chroot /mnt
+echo "Press enter"
+read 
 
 passwd 
+echo "Press enter"
+read 
 
 
 echo "Input user name: "
@@ -45,3 +53,25 @@ useradd -m -g users -G wheel,storage,video,audio -s /bin/bash $user_name
 passwd $USER_NAME
 
 sed -i.bak '/^# *%wheel.*ALL=(ALL:ALL).*ALL$/s/^# *//' /etc/sudoers
+
+ln -sf /usr/share/zoneinfo/Europe/Samara /etc/localtime
+
+hwclock --systohc
+
+
+if grep -q '^#en_US.UTF-8 UTF-8' /etc/locale.gen; then
+    sudo sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+    echo "Строка раскомментирована"
+else
+    echo "Строка уже раскомментирована или отсутствует"
+fi
+
+locale-gen
+echo "LANG=en_US.UTF-8" >> /etc/locale.conf
+
+pacman -S grub efibootmgr dosfstools mtools
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
+grub-mkconfig -o /boot/grub/grub.cfg
+systemctl enable bluetooth
+systemctl enable NetworkManager
+sudo reboot now
