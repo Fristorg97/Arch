@@ -1,3 +1,5 @@
 #!/bin/bash
 
-echo "Test sh"
+echo "Starting install..."
+
+lsblk
