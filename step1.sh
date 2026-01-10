@@ -28,24 +28,20 @@ swapon /dev/$name_swap
 sudo pacman -S reflector
 sudo cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak
 sudo reflector --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
-echo "Press enter"
-read 
+read -rp "Нжамите Enter: " unused
 sudo pacman -Syy
 pacstrap -i /mnt base base-devel linux linux-headers linux-firmware amd-ucode sudo git nano vim htop cmake make bluez bluez-utils networkmanager cargo gcc mpv hyprland kitty waybar wofi
 
-echo "Press enter"
-read 
+read -rp "Нжамите Enter: " unused
 
 
 genfstab -U /mnt >> /mnt/etc/fstab
 
 arch-chroot /mnt
-echo "Press enter"
-read 
+read -rp "Нжамите Enter: " unused
 
 passwd 
-echo "Press enter"
-read 
+read -rp "Нжамите Enter: " unused
 
 
 echo "Input user name: "
